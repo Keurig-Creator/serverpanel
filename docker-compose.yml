@@ -1,0 +1,19 @@
+services:
+  panel:
+    build: .
+    container_name: panel
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - /var/www/serverpanel:/app/public
+    networks:
+      - serverpanel
+    restart: unless-stopped
+
+networks:
+  serverpanel:
+    external: true

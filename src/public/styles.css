@@ -1,0 +1,9 @@
+#terminal {
+  height: 45vh;
+  overflow-y: auto;
+  background: #111;
+  color: #0f0;
+  font-family: monospace;
+  padding: 8px;
+  white-space: pre-wrap;   /* keeps newlines and wraps long lines */
+}

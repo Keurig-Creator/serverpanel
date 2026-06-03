@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel</title>
+</head>
+<body>
+  <h1>Servers</h1>
+  <ul id="server-list"></ul>
+
+  <script>
+    async function loadServers() {
+    const res = await fetch('/api/servers');
+    const data = await res.json();
+    
+    const serverNames = Object.keys(data.servers);
+    const list = document.getElementById('server-list');
+    list.innerHTML = serverNames
+        .map(server => `<li><a href="/${server}">${server}</a></li>`)
+        .join('');
+    }
+    loadServers();
+  </script>
+</body>
+</html>

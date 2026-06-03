@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1><a href="/">Home</a> Panel for <span id="server-id"></span></h1>
+    <p>Status : <span id="status">Loading...</span></p>
+    <button id="start-btn">Start</button>
+    <button id="stop-btn">Stop</button>
+    <button id="kill-btn">Kill</button>
+
+    <div id="terminal"></div>
+
+    <div>
+        <input id="cmd"type="text" placeholder="type a command...">
+        <button id="send-btn">Send</button>
+        <button id="clear-btn">Clear</button>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
