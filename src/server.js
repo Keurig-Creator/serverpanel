@@ -4,13 +4,10 @@ const path = require('path');
 const app = express();
 
 const port = process.env.PORT || 3000;
-const domain = "http://paneld:3000";
+const domain = process.env.DOMAIN || "http://paneld:3000";
 
 app.use(express.static('src/public'));
 app.use(express.json());
-
-
-/* ---------------- STATUS ---------------- */
 
 app.get('/api/servers', async (req, res) => {
   try {
@@ -40,7 +37,6 @@ app.get('/api/server/:id/status', async (req, res) => {
     }
 });
 
-/* ---------------- START ---------------- */
 app.post('/api/server/:id/start', async (req, res) => {
     const id = req.params.id;
     try {
@@ -69,7 +65,7 @@ app.post('/api/server/:id/start', async (req, res) => {
         });
     }
 });
-/* ---------------- STOP ---------------- */
+
 app.post('/api/server/:id/stop', async (req, res) => {
     const id = req.params.id;
     try {
@@ -99,7 +95,6 @@ app.post('/api/server/:id/stop', async (req, res) => {
     }
 });
 
-/* ---------------- KILL ---------------- */
 app.post('/api/server/:id/kill', async (req, res) => {
     const id = req.params.id;
     try {
@@ -132,7 +127,6 @@ app.post('/api/server/:id/kill', async (req, res) => {
 
 app.get("/api/server/:id/terminal", async (req, res) => {
   res.set("Cache-Control", "no-store");
-//   res.json({ output: daemon.getTerminalOutput() });
     const id = req.params.id;
     try {
         const response = await fetch(`${domain}/api/server/${id}/terminal`);
@@ -187,6 +181,5 @@ app.get('/:id', async (req, res) => {
  
 
 app.listen(port, async () => {
-    // daemon.startServer();
     console.log(`Server running on port ${port}`);
 });

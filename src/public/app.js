@@ -1,4 +1,3 @@
-/* grab the server id from the URL path, e.g. localhost/creative -> "creative" */
 const serverId = location.pathname.split('/').filter(Boolean)[0] || "";
 
 document.getElementById("server-id").textContent = serverId;
