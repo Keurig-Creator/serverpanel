@@ -4,7 +4,7 @@ const path = require('path');
 const app = express();
 
 const port = process.env.PORT || 3000;
-const domain = process.env.DOMAIN || "http://paneld:3000";
+const domain = process.env.DOMAIN || "http://serverpaneldaemon:3000";
 
 app.use(express.static('src/public'));
 app.use(express.json());
